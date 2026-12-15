@@ -1,0 +1,15 @@
+{
+ "tag": "champ-ab-1",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.2470717430114746,
+ "tg": 32.408402757309844,
+ "tokens": 256,
+ "wall": 8.115602493286133,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

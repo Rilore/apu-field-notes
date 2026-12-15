@@ -414,3 +414,37 @@ bash $HOME/Проекты/qwen4-notes/serve-radiance.sh ornith 8081 auto
 #   36.1G + .disk-tier), qwen4-notes/ (749M — заметки, bench-отчёты, архив, патчи).
 # ДИСК: 166G used / 721G free (19%). ИТОГО за день: 92% → 19% (~646 GiB freed).
 # ВЕРИФИКАЦИЯ: сервер healthy (resident); radiance git цел (acd9098, stash@{0} на месте, tree clean).
+#
+# ============================================================================
+# §8. КАНДИДАТ Swift MX3.2-DFlash2 — ПРИГОВОР: НЕ ЧЕМПИОН (2026-12-15, ночь)
+# ============================================================================
+# Контейнер: davetha/Swift-Qwen4-35B-A3B-Radiance-MX3.2-DFlash2
+#   swift-qwen4-35b-a3b-mx32-df2.rad, 36.85 GiB, sha256 70d68a76…0b6c6a ✓ (сверен с HF).
+# База: ukisai/Swift-Qwen4-35B-A3B (gated reasoning-efficient файнтюн Qwen4-35B-A3B:
+#   −54.2% thinking-токенов на медиане Terminal-Bench, +7.0pp TB 2.1). Контейнер автора:
+#   per-layer mixed-precision experts (3/4-bit по KL) + RadixArk DFlash2-драфтер; проверен на
+#   R9700/2.6.0 (tool calls, needle@73K, BetterBench 289.0 tok/s decode).
+# КОНФИГ = чемпион, одна переменная (контейнер): spec 7, ctx 262144, pool 12288, batch 2048,
+#   slots 0, cap 32768, kv i8, ngram disk. Скрипт: scripts/serve/serve-swift-rad.sh (порт 8082).
+# LEDGER (ожидание spill'а НЕ подтвердилось): контейнер-чтение 17.76 GiB (чемпион ~16.9),
+#   weights by tier: VRAM 3.93 + host pool 12.52, **disk 0 B**, mapped PLE 19.07; KV 262216 токенов.
+# ЗАМЕРЫ (today, interleaved; один bench за раз, evict перед каждым стартом):
+#   tg empty (4 прогона): Swift 33.12 / 38.07 / 33.60 / 36.66 (медиана ~35.1)
+#                         чемпион fresh (2): 32.41 / 36.01 — PARITY в шуме (история 2.9.0: 37.58–39.36)
+#   tg depth @112k (interleaved A/B, 2+2): Swift 29.22 / 28.29  vs  чемпион 34.29 / 30.54
+#                         → распределения НЕ пересекаются (худший чемпион 30.54 > лучший Swift 29.22);
+#                           Swift −11…−15% на глубине. TTFT prefill: Swift 196s vs чемпион 206–207s.
+#   ssd_reads: 0 во всех прогонах обоих.
+# СВЯЗНОСТЬ (rad-coherence, 3 промпта: ru-проза / haiku / python-код): Swift 3/3 OK, repeat12 0.00,
+#   finish=stop — как и чемпион. reasoning-токены на тех же промптах: небо 117 vs 114 (par),
+#   haiku 705 vs 900 (Swift −22%), факториал 63 vs 46 (Swift +37%) — смешанно; toy-промпты
+#   НЕ подтверждают заявленные −54% thinking-токенов (нужен агентный e2e-замер — не делался).
+# ВЕРДИКТ: **не чемпион.** Empty-context parity, глубина −11…−15% (убеждающе, 2+2 без пересечения),
+#   thinking-преимущество на проверенных промптах не выявлено. Чемпион остаётся
+#   davetha/Qwen4-35B-A3B-Radiance-IQ3R-V4-DFlash2 spec7 @262k. Гипотеза «−54% thinking
+#   окупит −15% скорости» не доказана и правдоподобно сомнительна: −15% × 1/0.46 ≈ нужен
+#   −54%+ экономии ТОКЕНОВ на реальной задаче — на toy-промптах её нет.
+# СТАТУС КОНТЕЙНЕРА: оставлен на диске (36.85 GiB) до решения владельца (прецедент чистки §7d —
+#   только по явному запросу). serve-скрипт оставлен как артефакт с этим вердиктом в шапке.
+# bench-отчёты: bench-swift-empty-1..4, bench-swift-depth-112k / -b,
+#   bench-champ-ab-1 / -2, bench-champ-ab-112k-a / -b.

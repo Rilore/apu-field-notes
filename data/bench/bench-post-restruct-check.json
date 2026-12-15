@@ -1,0 +1,15 @@
+{
+ "tag": "post-restruct-check",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.21607756614685059,
+ "tg": 39.35618859148086,
+ "tokens": 256,
+ "wall": 6.695500135421753,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

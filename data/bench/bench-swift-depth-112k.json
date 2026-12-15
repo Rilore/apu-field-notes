@@ -1,0 +1,15 @@
+{
+ "tag": "swift-depth-112k",
+ "mode": "depth",
+ "model": "qwen4",
+ "port": "8082",
+ "ttft": 196.00790429115295,
+ "tg": 29.22159745941042,
+ "tokens": 256,
+ "wall": 204.74268341064453,
+ "stats": {
+  "kv_tokens_used": 110592,
+  "kv_tokens_cached": 110592
+ },
+ "ssd_reads": 0
+}

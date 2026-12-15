@@ -1,0 +1,15 @@
+{
+ "tag": "swift-empty-3",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8082",
+ "ttft": 0.2262418270111084,
+ "tg": 33.59816495259241,
+ "tokens": 256,
+ "wall": 7.81626296043396,
+ "stats": {
+  "kv_tokens_used": 110892,
+  "kv_tokens_cached": 110592
+ },
+ "ssd_reads": 0
+}

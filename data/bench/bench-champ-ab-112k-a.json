@@ -1,0 +1,15 @@
+{
+ "tag": "champ-ab-112k",
+ "mode": "depth",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 206.25473761558533,
+ "tg": 34.2914029292951,
+ "tokens": 256,
+ "wall": 213.6973602771759,
+ "stats": {
+  "kv_tokens_used": 112248,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}
