@@ -1,0 +1,12 @@
+
+
+Loading model... |-\|/0.00.534.899 E llama_model_load: error loading model: GTT expert store: this model's weights (27393,5 MiB) do not fit in RAM (28345,3 MiB available, 25510,8 MiB is the ceiling they may occupy), so the part that does not fit has to be streamed -- and streaming is not available here:
+  the arena is unavailable on this device
+  asked for           auto: 80% of MemAvailable -> a 22676,2 MiB cap
+Raise `-lme` to at least 2048,0 MiB: 53,3 MiB is what this model's expert tables need at one slot each (the model-dependent minimum) and 2048,0 MiB is the arena's own floor (which does not), and RLIMIT_MEMLOCK is unlimited.  `-lme auto` sizes the store to whatever RAM and RLIMIT_MEMLOCK allow.
+0.00.534.906 E llama_model_load_from_file_impl: failed to load model
+0.00.534.912 E cmn  common_init_: failed to load model 'Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+0.00.534.919 E srv    load_model: failed to load model, 'Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+0.00.535.362 E srv  server_run_i: exiting due to model loading error
+llama_server exited with code 1
+-\ Error: the server exited before becoming ready

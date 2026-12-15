@@ -1,0 +1,15 @@
+{
+ "tag": "iq4r-131k-e2",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 4.1210105419158936,
+ "tg": 14.029608412395966,
+ "tokens": 256,
+ "wall": 22.297168970108032,
+ "stats": {
+  "kv_tokens_used": 308,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 9764
+}

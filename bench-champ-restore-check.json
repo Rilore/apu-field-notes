@@ -1,0 +1,15 @@
+{
+ "tag": "champ-restore-check",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.29143524169921875,
+ "tg": 37.57673930676579,
+ "tokens": 256,
+ "wall": 7.077807903289795,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

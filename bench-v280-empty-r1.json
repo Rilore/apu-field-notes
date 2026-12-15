@@ -1,0 +1,15 @@
+{
+ "tag": "v280-empty-r1",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.21711969375610352,
+ "tg": 37.290418332835685,
+ "tokens": 256,
+ "wall": 7.0555579662323,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

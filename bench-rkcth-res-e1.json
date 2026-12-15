@@ -1,0 +1,15 @@
+{
+ "tag": "rkcth-res-e1",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.28954601287841797,
+ "tg": 29.46729628092682,
+ "tokens": 256,
+ "wall": 8.94343614578247,
+ "stats": {
+  "kv_tokens_used": 304,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

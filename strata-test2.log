@@ -1,0 +1,1 @@
+strata generate: --ple-gguf is required; --no-ple explicitly enables a diagnostic ablation

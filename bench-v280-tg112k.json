@@ -1,0 +1,15 @@
+{
+ "tag": "v280-tg112k",
+ "mode": "depth",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 206.62205338478088,
+ "tg": 33.13584647312392,
+ "tokens": 256,
+ "wall": 214.32304883003235,
+ "stats": {
+  "kv_tokens_used": 222844,
+  "kv_tokens_cached": 110596
+ },
+ "ssd_reads": 0
+}

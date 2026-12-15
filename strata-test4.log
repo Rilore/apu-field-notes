@@ -1,0 +1,65 @@
+strata generate: 4630 MiB of weights loaded from strata-pack in 2.0 s (0 canonical tensors skipped: served natively)
+strata generate: PLE direct read probe: 84070 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: PLE on, table 320001536 rows of Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf
+strata generate: GPU 0: AMD Radeon 860M Graphics (gfx1152)
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata generate: the expert arena needs 31.64 GiB of RAM and 22.84 GiB is available; waiting up to 20 s for it (another engine still exiting?) - 0 s so far (STRATA_ARENA_RAM_WAIT_S changes this)
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 62 ms (STRATA_PREFILL_WARM=0 skips)
+strata generate: the expert arena needs 31.64 GiB of RAM and 22.84 GiB is available; waiting up to 20 s for it (another engine still exiting?) - 5 s so far (STRATA_ARENA_RAM_WAIT_S changes this)
+strata generate: the expert arena needs 31.64 GiB of RAM and 22.85 GiB is available; waiting up to 20 s for it (another engine still exiting?) - 10 s so far (STRATA_ARENA_RAM_WAIT_S changes this)
+strata generate: the expert arena needs 31.64 GiB of RAM and 22.87 GiB is available; waiting up to 20 s for it (another engine still exiting?) - 15 s so far (STRATA_ARENA_RAM_WAIT_S changes this)
+strata generate: not enough RAM for the expert arena (it needs 31.64 GiB and 22.88 GiB is available (8.77 GiB short, after waiting)): this run reads the experts from the file, like --mmap-experts (slower; the answers are the same). To get the arena back, free that RAM and start again
+strata generate: experts via mmap (not enough RAM for the expert arena: the same source as --mmap-experts; the A/B arm of R2.1)
+strata generate: file tier (Linux defaults, experts.bin: its pages are read from the mapping as they are): page-cached experts computed from the mapping (STRATA_COLD_OVERLAP=0), io prefetch with whole-blob preads on 8 I/O threads, the decode's read-ahead only while the page cache has room for it and it pays (STRATA_IO_PF_GATE=1); off: STRATA_COLD_OVERLAP=0, STRATA_IO_PREFETCH=0, STRATA_IO_PF_GATE=0
+strata generate: WARNING: STRATA_IO_PREFETCH=1 with the adaptive tier on an AMD iGPU (gfx1152): GPU resets were seen with this combination under memory pressure (Radeon 780M); --adapt-every 100000 avoided them. Continuing as asked.
+strata generate: GPU host-callback thread started before host-core pinning
+strata generate: CPU pool tasks/phase: 24 (automatic), participating threads: 8
+strata generate: CPU pool: 7 workers by default (8 physical cores, 16 logical processors; bounded by every physical core but the host's)
+strata generate: 7 pool workers on logical processors 1,2,3,4,5,6,7, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 1-7 (7 workers, one per physical core; host on 0)
+strata aux cpus: threads that are neither pool workers nor the host go to CPUs 8 (off at start; a request's aux_cpus=1 turns it on)
+strata generate: routing-aware prefetch on (the next layer's router, file tier)
+strata generate: 7 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.73)
+strata generate: sampling greedy
+strata generate: token graph captured (48 layers, one launch per token)
+strata: the CPU prefill share is not armed by default: the experts it would read are 31.6 GiB of file pages and only 22.7 GiB of RAM is free to keep them. STRATA_PREFILL_CPU_SHARE=auto turns it on anyway
+strata generate: position 0, token 760 (prompt)
+strata generate: position 3, token 9338 (prompt)
+strata generate: position 4, token 369 (prompt)
+strata generate: position 5, token 11751
+strata generate: position 6, token 13
+strata generate: position 7, token 248046
+strata generate: position 8, token 198
+strata generate: position 9, token 248045
+strata generate: position 10, token 74455
+strata generate: position 11, token 198
+strata generate: position 12, token 248068
+strata generate: position 13, token 198
+strata generate: position 14, token 760
+strata generate: position 15, token 1156
+strata generate: position 16, token 682
+strata generate: position 17, token 10661
+strata generate: position 18, token 264
+strata generate: position 19, token 4145
+strata generate: position 20, token 57879
+strata generate: position 21, token 4952
+strata generate: position 22, token 25
+strata generate: position 23, token 328
+strata generate: position 24, token 760
+strata generate: position 25, token 6511
+strata generate: position 26, token 314
+strata generate: position 27, token 9338
+strata generate: position 28, token 369
+strata generate: position 29, token 11751
+strata generate: position 30, token 1149
+strata generate: position 31, token 1061
+strata generate: position 32, token 369
+strata generate: position 33, token 264
+strata generate: position 34, token 4252
+strata generate: position 35, token 4952
+prompt  : 760 6511 314 9338 369
+output  : 11751 13 248046 198 248045 74455 198 248068 198 760 1156 682 10661 264 4145 57879 4952 25 328 760 6511 314 9338 369 11751 1149 1061 369 264 4252 4952 13
+decode                   32 tokens in 6106.7 ms  ->  5.24 tok/s
+prefill                  4 tokens in 1288.1 ms  ->  3.11 tok/s  (time to first token 1519.9 ms)

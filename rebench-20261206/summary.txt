@@ -1,0 +1,80 @@
+rocm-r438|qwen4-iq1_s
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        407.06 ± 2.12 |
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         28.23 ± 0.04 |
+rocm-r438|qwen4-iq2_xxs
+| qwen4exp 35B.A3B IQ2_XXS - 2.0625 bpw |  21.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        391.90 ± 2.98 |
+| qwen4exp 35B.A3B IQ2_XXS - 2.0625 bpw |  21.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         26.12 ± 0.01 |
+rocm-r438|qwen4-iq2_xs
+| qwen4exp 35B.A3B IQ2_XS - 2.3125 bpw |  22.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        395.13 ± 3.09 |
+| qwen4exp 35B.A3B IQ2_XS - 2.3125 bpw |  22.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         24.92 ± 0.07 |
+rocm-r438|qwen4-iq2_s
+| qwen4exp 35B.A3B IQ2_S - 2.5 bpw |  23.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        415.33 ± 2.36 |
+| qwen4exp 35B.A3B IQ2_S - 2.5 bpw |  23.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         26.36 ± 0.02 |
+rocm-r438|qwen4-iq3_xxs|FAILED
+llama_bench: error: failed to load model '/home/user/Проекты/qwen4-models/ud-iq3_xxs/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | --------------: | -------------------: |
+rocm-r438|tiel-iq3xxs
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        438.52 ± 2.08 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         31.87 ± 0.07 |
+rocm-r438|tiel-mtp-iq3xxs
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.66 GiB |    35.51 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        438.24 ± 2.16 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.66 GiB |    35.51 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         31.78 ± 0.02 |
+rocm-r438|inkling-iq2xxs|FAILED
+llama_bench: error: failed to load model '/home/user/Проекты/qwen4-models/inkling-iq2_xxs/Inkling-2-Mini-UD-IQ2_XXS.gguf'
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | --------------: | -------------------: |
+rocm-r438|inkling-gsq-iq3s
+| inkling2_loop ?B IQ3_S - 3.4375 bpw |  10.63 GiB |    26.07 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        202.68 ± 0.30 |
+| inkling2_loop ?B IQ3_S - 3.4375 bpw |  10.63 GiB |    26.07 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         17.59 ± 0.02 |
+rocm-r438|qwen38-ud-iq2s
+| qwen35 27B IQ2_S - 2.5 bpw     |   7.83 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        109.59 ± 0.84 |
+| qwen35 27B IQ2_S - 2.5 bpw     |   7.83 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          8.01 ± 0.05 |
+rocm-r438|qwen38-gsq-iq2s
+| qwen35 27B IQ3_XXS - 3.0625 bpw |   8.61 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        100.81 ± 0.08 |
+| qwen35 27B IQ3_XXS - 3.0625 bpw |   8.61 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          7.61 ± 0.05 |
+rocm-r438|qwen38-gsq-iq3s
+| qwen35 27B IQ3_S - 3.4375 bpw  |  10.95 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        109.50 ± 1.03 |
+| qwen35 27B IQ3_S - 3.4375 bpw  |  10.95 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          6.87 ± 0.02 |
+rocm-r438|bonsai-q2_0
+| qwen35 27B Q2_0                |   7.14 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        101.22 ± 1.80 |
+| qwen35 27B Q2_0                |   7.14 GiB |    26.90 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          9.97 ± 0.07 |
+vulkan-new|qwen4-iq1_s
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        299.69 ± 1.57 |
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         30.34 ± 0.10 |
+vulkan-new|qwen4-iq2_xxs
+| qwen4exp 35B.A3B IQ2_XXS - 2.0625 bpw |  21.78 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        295.48 ± 5.38 |
+| qwen4exp 35B.A3B IQ2_XXS - 2.0625 bpw |  21.78 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         28.17 ± 0.03 |
+vulkan-new|qwen4-iq2_xs
+| qwen4exp 35B.A3B IQ2_XS - 2.3125 bpw |  22.78 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        298.53 ± 2.98 |
+| qwen4exp 35B.A3B IQ2_XS - 2.3125 bpw |  22.78 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         25.69 ± 0.03 |
+vulkan-new|qwen4-iq2_s
+| qwen4exp 35B.A3B IQ2_S - 2.5 bpw |  23.78 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        290.57 ± 1.70 |
+| qwen4exp 35B.A3B IQ2_S - 2.5 bpw |  23.78 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         26.75 ± 0.02 |
+vulkan-new|qwen4-iq3_xxs
+| qwen4exp 35B.A3B IQ3_XXS - 3.0625 bpw |  26.75 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        307.72 ± 2.61 |
+| qwen4exp 35B.A3B IQ3_XXS - 3.0625 bpw |  26.75 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         24.76 ± 0.06 |
+vulkan-new|tiel-iq3xxs
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        324.49 ± 1.80 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         34.07 ± 0.16 |
+vulkan-new|tiel-mtp-iq3xxs
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.66 GiB |    35.51 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        314.67 ± 6.35 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.66 GiB |    35.51 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         33.73 ± 0.22 |
+vulkan-new|inkling-iq2xxs
+| inkling2_loop ?B IQ2_XXS - 2.0625 bpw |   7.89 GiB |    26.07 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        153.63 ± 1.21 |
+| inkling2_loop ?B IQ2_XXS - 2.0625 bpw |   7.89 GiB |    26.07 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         21.25 ± 0.10 |
+vulkan-new|inkling-gsq-iq3s
+| inkling2_loop ?B IQ3_S - 3.4375 bpw |  10.63 GiB |    26.07 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        160.51 ± 0.43 |
+| inkling2_loop ?B IQ3_S - 3.4375 bpw |  10.63 GiB |    26.07 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         21.38 ± 0.25 |
+vulkan-new|qwen38-ud-iq2s
+| qwen35 27B IQ2_S - 2.5 bpw     |   7.83 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |         97.76 ± 0.62 |
+| qwen35 27B IQ2_S - 2.5 bpw     |   7.83 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          8.34 ± 0.07 |
+vulkan-new|qwen38-gsq-iq2s
+| qwen35 27B IQ3_XXS - 3.0625 bpw |   8.61 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |         95.39 ± 0.33 |
+| qwen35 27B IQ3_XXS - 3.0625 bpw |   8.61 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          7.92 ± 0.01 |
+vulkan-new|qwen38-gsq-iq3s
+| qwen35 27B IQ3_S - 3.4375 bpw  |  10.95 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |         93.99 ± 0.55 |
+| qwen35 27B IQ3_S - 3.4375 bpw  |  10.95 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          7.05 ± 0.01 |
+vulkan-new|bonsai-q2_0
+| qwen35 27B Q2_0                |   7.14 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           pp512 |         93.69 ± 0.28 |
+| qwen35 27B Q2_0                |   7.14 GiB |    26.90 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         10.93 ± 0.01 |

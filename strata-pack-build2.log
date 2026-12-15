@@ -1,0 +1,54 @@
+source Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf: 1223 tensors, data at 11024672
+experts.bin: 48 layers, 31.64 GiB
+  layer 0: wrote 512 blobs at 0
+  layer 1: wrote 512 blobs at 707788800
+  layer 2: wrote 512 blobs at 1415577600
+  layer 3: wrote 512 blobs at 2123366400
+  layer 4: wrote 512 blobs at 2831155200
+  layer 5: wrote 512 blobs at 3538944000
+  layer 6: wrote 512 blobs at 4246732800
+  layer 7: wrote 512 blobs at 4954521600
+  layer 8: wrote 512 blobs at 5662310400
+  layer 9: wrote 512 blobs at 6370099200
+  layer 10: wrote 512 blobs at 7077888000
+  layer 11: wrote 512 blobs at 7785676800
+  layer 12: wrote 512 blobs at 8493465600
+  layer 13: wrote 512 blobs at 9201254400
+  layer 14: wrote 512 blobs at 9909043200
+  layer 15: wrote 512 blobs at 10616832000
+  layer 16: wrote 512 blobs at 11324620800
+  layer 17: wrote 512 blobs at 12032409600
+  layer 18: wrote 512 blobs at 12740198400
+  layer 19: wrote 512 blobs at 13447987200
+  layer 20: wrote 512 blobs at 14155776000
+  layer 21: wrote 512 blobs at 14863564800
+  layer 22: wrote 512 blobs at 15571353600
+  layer 23: wrote 512 blobs at 16279142400
+  layer 24: wrote 512 blobs at 16986931200
+  layer 25: wrote 512 blobs at 17694720000
+  layer 26: wrote 512 blobs at 18402508800
+  layer 27: wrote 512 blobs at 19110297600
+  layer 28: wrote 512 blobs at 19818086400
+  layer 29: wrote 512 blobs at 20525875200
+  layer 30: wrote 512 blobs at 21233664000
+  layer 31: wrote 512 blobs at 21941452800
+  layer 32: wrote 512 blobs at 22649241600
+  layer 33: wrote 512 blobs at 23357030400
+  layer 34: wrote 512 blobs at 24064819200
+  layer 35: wrote 512 blobs at 24772608000
+  layer 36: wrote 512 blobs at 25480396800
+  layer 37: wrote 512 blobs at 26188185600
+  layer 38: wrote 512 blobs at 26895974400
+  layer 39: wrote 512 blobs at 27603763200
+  layer 40: wrote 512 blobs at 28311552000
+  layer 41: wrote 512 blobs at 29019340800
+  layer 42: wrote 512 blobs at 29727129600
+  layer 43: wrote 512 blobs at 30434918400
+  layer 44: wrote 512 blobs at 31142707200
+  layer 45: wrote 512 blobs at 31850496000
+  layer 46: wrote 512 blobs at 32558284800
+  layer 47: wrote 512 blobs at 33266073600
+dense.bin: 1078 tensors, 5.44 GiB
+embd.bin: 1 tensors, 0.44 GiB
+hashing shards (this is the slow part)...
+manifest.json: 1079 tensor entries

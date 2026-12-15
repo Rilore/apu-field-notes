@@ -1,0 +1,14 @@
+source Ternary-Bonsai-2.5-27B-Q2_0.gguf: 851 tensors, data at 11120992
+experts.bin: 48 layers, 31.64 GiB
+Traceback (most recent call last):
+  File "/home/user/Проекты/strata/terminal/tools/strata_pack.py", line 456, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/user/Проекты/strata/terminal/tools/strata_pack.py", line 449, in main
+    return build(pathlib.Path(args.gguf), pathlib.Path(args.out), args.layers, args.skip_hash, args.force)
+  File "/home/user/Проекты/strata/terminal/tools/strata_pack.py", line 263, in build
+    em = PL.build(n_layers, exp_path)
+  File "/home/user/Проекты/strata/terminal/tools/pack_layer.py", line 79, in build
+    t = by_name[f"blk.{layer}.ffn_{role}_exps.weight"]
+        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'blk.0.ffn_gate_exps.weight'

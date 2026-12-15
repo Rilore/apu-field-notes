@@ -1,0 +1,28 @@
+diff --git a/core/place/mover.cpp b/core/place/mover.cpp
+index 9c3610e..e904b37 100644
+--- a/core/place/mover.cpp
++++ b/core/place/mover.cpp
+@@ -237,6 +237,23 @@ int Mover::init(const Program& prog, const Plan& plan, const MoverConfig& cfg, P
+         }
+         spare_host = std::max<int64_t>(0, budget_->host_pinned().avail() - planned_pool -
+                                               RAD_ALIGN_UNIT);
++        /* The file tier's staging slots, read windows and zero region are reserved below, after
++         * this loop, out of the same pool. The extra-pool fill eats spare_host whole, so without
++         * this the staging reserve would always find the pool empty (the planner charged the
++         * reserve out of its own host_budget, but the mover measures the pool, not the plan). */
++        if (!cfg_.container_path.empty()) {
++            int64_t widest_ssd = 0;
++            bool routed_ssd = false;
++            for (const MoveUnit& mu : plan.units) {
++                if (mu.tier != Tier::SSD) continue;
++                if (mu.access == RAD_ACCESS_CONDITIONAL && mu.layer >= 0) routed_ssd = true;
++                if (mu.slab_class >= 0)
++                    widest_ssd = std::max(widest_ssd, plan.classes[(size_t)mu.slab_class].stride);
++            }
++            if (widest_ssd > 0)
++                spare_host = std::max<int64_t>(0, spare_host -
++                    file_stage_reserve(FileTier::direct_align(widest_ssd), routed_ssd));
++        }
+     }
+ 
+     /* ---- allocate ------------------------------------------------------------------------- */

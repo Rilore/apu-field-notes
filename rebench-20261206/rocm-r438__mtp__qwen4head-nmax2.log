@@ -1,0 +1,48 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b50-e091df00c
+model      : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+ftype      : IQ2_XXS - 2.0625 bpw
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in detail how a CPU pipeline works: fetch, decode, execute, memory access, writeback. Include hazards and how they are resolved. Be thorough.
+
+[Start thinking]
+
+The user wants a detailed explanation of CPU pipelining: the five classic stages (IF, ID, EX, MEM, WB), hazards (structural, data, control), and resolution techniques. They want thoroughness. Let me write a comprehensive, well-organized technical explanation.
+
+I should cover:
+1. Motivation — why pipeline, throughput vs latency, speedup limits
+2. The classic 5-stage RISC pipeline (MIPS-like) with register file, ALU, memory
+3. Stage-by-stage detail with what happens in each, hardware structures, timing
+4. Pipeline registers / latches, clock cycle, cycle diagram
+5. Hazards:
+   - Structural hazards (resource conflicts) — e.g., single memory port, register file write/read ports
+   - Data hazards — RAW, WAR, WAW; forwarding, stall cycles, scoreboarding, register renaming
+   - Control hazards — branch misprediction, branch target buffer, delayed branch, branch prediction accuracy, cost
+6. Resolution techniques in detail:
+   - Forwarding/bypassing paths (EX/MEM → EX, MEM/WB → EX), forwarding conditions, when stalls still needed (e.g., load-use hazard, ALU result to store data)
+
+[ Prompt: 91,1 t/s | Generation: 23,8 t/s ]
+
+
+Exiting...

@@ -1,0 +1,14 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 24576 MiB):
+  Device 0: AMD Radeon 860M Graphics, gfx1152 (0x1152), VMM: yes, Wave Size: 32, VRAM: 24576 MiB
+llama_model_load: error loading model: GTT expert store: this model cannot run with an unlocked store, and the store cannot be locked.
+  weights             27393.5 MiB
+  MemAvailable        27449.2 MiB  (90% of it is 24704.3 MiB: the ceiling the weights may occupy)
+  shortfall           2689.2 MiB  must live in the GTT store for this model to run at all
+  asked for           13520.5 MiB  (auto: 80% of MemAvailable -> a 21959.4 MiB cap)
+  RLIMIT_MEMLOCK      8.0 MiB
+  could honour        8.0 MiB
+A registered-only GTT store is RECLAIMABLE under memory pressure -- the kernel swaps parts of it and the next GPU read stalls 12-37x while the driver faults them back (measured, wip/apu-expert-gtt/MEASUREMENTS.md §15) -- so it cannot be what makes this model fit.  Raise RLIMIT_MEMLOCK (`ulimit -l` shows it): `LimitMEMLOCK=infinity` in the systemd unit, `DefaultLimitMEMLOCK=infinity` in /etc/systemd/system.conf, `* - memlock unlimited` in /etc/security/limits.conf, or run with CAP_IPC_LOCK.  `-lme auto` sizes the GTT store to whatever the limit allows.
+llama_model_load_from_file_impl: failed to load model
+llama_bench: error: failed to load model 'Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | --------------: | -------------------: |

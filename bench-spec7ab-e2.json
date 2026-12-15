@@ -1,0 +1,15 @@
+{
+ "tag": "spec7ab-e2",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.21536779403686523,
+ "tg": 39.016768585465854,
+ "tokens": 256,
+ "wall": 6.751303195953369,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

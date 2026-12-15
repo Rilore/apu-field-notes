@@ -1,0 +1,65 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b50-e091df00c
+model      : /home/user/Проекты/qwen4-models/tiel-mtp-iq3xxs/Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf
+ftype      : IQ3_XXS - 3.0625 bpw
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in detail how a CPU pipeline works: fetch, decode, execute, memory access, writeback. Include hazards and how they are resolved. Be thorough.
+
+[Start thinking]
+
+The user wants a detailed explanation of CPU pipeline stages and hazards. This is a technical computer architecture question. Let me provide a thorough, accurate explanation.
+
+Let me think about the five classic pipeline stages:
+1. Fetch (IF)
+2. Decode (ID)
+3. Execute (EX)
+4. Memory Access (MEM)
+5. Writeback (WB)
+
+Then hazards:
+- Structural hazards
+- Data hazards
+- Control hazards
+
+And their resolutions.
+
+Let me be thorough and accurate. I'll lead with the core concept then detail each stage, then hazards.
+
+Let me write this out carefully.
+[End thinking]
+
+# The Classic 5-Stage Pipeline
+
+A pipeline breaks instruction execution into discrete stages, each handled by dedicated hardware. Multiple instructions are in flight simultaneously—each at a different stage—so the pipeline overlaps their execution. On a single clock tick, one instruction completes a stage, and ideally one instruction finishes every stage (one per clock) once the pipeline is full. This is **instruction-level parallelism** achieved through *overlap*, not faster clocks.
+
+The five stages (using standard MIPS-style naming):
+
+## 1. Fetch (IF)
+Retrieve the instruction from memory.
+- The program counter
+
+[ Prompt: 244,3 t/s | Generation: 21,2 t/s ]
+
+
+Exiting...

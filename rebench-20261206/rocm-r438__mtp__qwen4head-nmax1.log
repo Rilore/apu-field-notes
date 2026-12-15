@@ -1,0 +1,49 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b50-e091df00c
+model      : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+ftype      : IQ2_XXS - 2.0625 bpw
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in detail how a CPU pipeline works: fetch, decode, execute, memory access, writeback. Include hazards and how they are resolved. Be thorough.
+
+[Start thinking]
+
+The user wants a detailed explanation of CPU pipelining: the five classic stages (fetch, decode, execute, memory access, writeback), hazards, and resolution techniques. They want thoroughness. Let me write a comprehensive, well-organized technical explanation.
+
+I should cover:
+1. Motivation — why pipeline, throughput vs latency, speedup limits
+2. The classic 5-stage RISC pipeline (MIPS-like), with register names IF/ID, EX, MEM, WB, PC register
+3. Stage-by-stage detail with what hardware does
+4. Timing diagram example
+5. Hazards: structural, data, control
+   - Data hazards: forwarding, stall cycles, load-use hazard, forwarding detection logic
+   - Control hazards: branch prediction, static prediction, dynamic (BHT, gshare, PPM), branch target buffer, misprediction penalty, flush
+   - Structural hazards: resource conflicts, e.g., single memory port, register file write ports, overlapping register writes
+6. Resolution techniques in detail: forwarding paths, stall/insert bubbles, branch target computation, early branch resolution, delayed branch, compiler scheduling
+7. Performance metrics: CPI, IPC, speedup, Amdahl
+8. Extensions: out
+
+[ Prompt: 89,7 t/s | Generation: 27,8 t/s ]
+
+
+Exiting...

@@ -1,0 +1,127 @@
+=== PART 1: Qwen4 lazy sweep (-lzm on) ===
+--- qwen4 iq1_s -lzm on ---
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        401.51 ± 6.29 |
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         27.93 ± 0.12 |
+--- qwen4 iq2_xxs -lzm on ---
+| qwen4exp 35B.A3B IQ2_XXS - 2.0625 bpw |  21.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        378.29 ± 2.59 |
+| qwen4exp 35B.A3B IQ2_XXS - 2.0625 bpw |  21.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         25.28 ± 0.08 |
+--- qwen4 iq2_s -lzm on ---
+| qwen4exp 35B.A3B IQ2_S - 2.5 bpw |  23.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        399.39 ± 2.22 |
+| qwen4exp 35B.A3B IQ2_S - 2.5 bpw |  23.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         25.35 ± 0.14 |
+=== PART 2: Tiel MTP depth sweep ===
+--- tiel mtp --spec-draft-n-max 1 ---
+[ Prompt: 250,6 t/s | Generation: 35,2 t/s ]
+--- tiel mtp --spec-draft-n-max 2 ---
+[ Prompt: 243,6 t/s | Generation: 33,5 t/s ]
+--- tiel mtp --spec-draft-n-max 5 ---
+[ Prompt: 244,3 t/s | Generation: 21,2 t/s ]
+=== PART 3: Qwen4 head n=1 + census ===
+--- qwen4 head mtp --spec-draft-n-max 1 ---
+[ Prompt: 89,7 t/s | Generation: 27,8 t/s ]
+--- census tiel (-lv 4) ---
+0.00.738.942 I load: special tokens cache size = 33
+0.06.042.024 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.06.042.970 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+/-\0.06.431.877 I common_speculative_init_result: creating MTP draft context against the target model '/home/user/Проекты/qwen4-models/tiel-mtp-iq3xxs/Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf'
+0.06.433.212 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.06.433.254 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.06.438.731 I spec common_specu: adding speculative implementation 'draft-mtp'
+0.06.438.734 I spec common_specu: - n_max=3, n_min=0, p_min=0,00, n_embd=2048, backend_sampling=1
+0.06.438.741 I spec common_specu: - gpu_layers=-1, cache_k=f16, cache_v=f16, ctx_tgt=yes, ctx_dft=yes, devices=[default]
+0.06.438.805 I spec common_specu: - target h rows on the device: no
+|0.06.464.045 I srv    load_model: speculative decoding context initialized
+0.06.469.038 I srv          init: tool text: 33 special-token strings are kept as text in tool results and tool-call arguments, 27 in assistant text
+--- census q4head (-lv 4) ---
+0.00.216.893 I common_draft_reserve_estimate: draft reserve estimate for '/home/user/Проекты/qwen4-models/qwen4-mtp-head/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf': weights 1903 + kv 18 (1 x 1 layers, 2 kv heads, 256/256 head dims, indexer yes) + compute 768 + slack 192 = 2881 MiB (n_ctx 4096, kv cells 4096)
+0.00.815.796 I load: special tokens cache size = 33
+0.06.774.916 I common_draft_reserve_estimate: draft reserve estimate for '/home/user/Проекты/qwen4-models/qwen4-mtp-head/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf': weights 1903 + kv 18 (1 x 1 layers, 2 kv heads, 256/256 head dims, indexer yes) + compute 768 + slack 192 = 2881 MiB (n_ctx 4096, kv cells 4096)
+0.06.774.952 I common_speculative_load_model: loading draft model '/home/user/Проекты/qwen4-models/qwen4-mtp-head/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf'
+0.06.926.105 I load: special tokens cache size = 33
+0.07.679.766 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+|0.07.680.874 I resolve_fused_ops: fused top-k mask enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.08.101.181 I create_memory: MTP context uses a hybrid-idx memory (sparse draft attention)
+0.08.102.268 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.08.102.310 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.08.102.347 I resolve_fused_ops: fused top-k mask enabled (the probe graph built no such node; the acting device accepts the op, verified by ggml_backend_dev_supports_op)
+0.08.108.971 I spec common_specu: adding speculative implementation 'draft-mtp'
+DONE lazy-mtp sweep
+=== DOBOR: iq2_xs -lzm on + qwen4 head n=2 ===
+| qwen4exp 35B.A3B IQ2_XS - 2.3125 bpw |  22.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        383.16 ± 3.24 |
+| qwen4exp 35B.A3B IQ2_XS - 2.3125 bpw |  22.78 GiB |    56.38 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         24.19 ± 0.06 |
+--- qwen4 head mtp --spec-draft-n-max 2 ---
+[ Prompt: 91,1 t/s | Generation: 23,8 t/s ]
+DONE dobor
+
+=== STRATA q4-lite gfx1152 (2026-12-06, Compact tier, gen 256, PLE-Q4 direct) ===
+bin: strata/build-q4lite-hip/strata-q4-lite (Q4LITE_HIP=ON gfx1152, BUILD_EXIT=0)
+model: Qwen4-35B-A3B-Compact.strata (10.7 GB, 89.3% same-next-word) + MTP.strata (358 MB) + PLE-Q4 (11 GB)
+load: trunk 2.59 GiB + experts 8.00 GiB (10240/10240 VRAM, STRP), 3.7 s
+| Режим              | tok/s | ×plain | Acceptance   | IDENTICAL |
+| plain              | 21.63 | 1.00   | -            | -         |
+| MTP K=1            | 24.44 | 1.13   | 0.718        | ✓         |
+| MTP K=2            | 23.07 | 1.07   | 0.680/0.627  | ✓         |
+| MTP K=3            | 18.40 | 0.86   | 0.702/.../370| ✓         |
+| PLE mmap A/B       | 21.62 | ≈direct| -            | -         |
+prefill 33 tok: 0.60 s; verify K=1 62.5 ms/round; mtp 7.5 ms/round
+
+=== STRATA Balanced tier gfx1152 (2026-12-06, 96.8% same-next-word) ===
+| Режим              | tok/s | ×plain | Acceptance  | IDENTICAL |
+| plain              | 17.29 | 1.00   | -           | -         |
+| MTP K=1            | 18.86 | 1.09   | 0.778       | ✗ tok 226 |
+| MTP K=2            | 17.67 | 1.02   | 0.795/0.629 | ✗ tok 226 |
+experts: 9505/10240 VRAM (17.15 GiB) + 735 host-pinned (1.05 GiB) — STRP partial residency
+load 7.5 s; trunk 2.77 GiB. Balanced = −20% скорости к Compact при +7.5 пп качества.
+
+=== ROCmFPX (d3ca537) Tiel-Coder-35B-A3B ROCmFP4 STRIX_LEAN gfx1152 ===
+llama-bench -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -p 512 -n 128 -r 3 -t 8:
+| pp512 | tg128 |
+| 295.48 ± 0.76 | 25.60 ± 0.06 |
+MTP-головы НЕТ (failed to create MTP context) — 25.60 финал. Ниже Tiel IQ3_XXS на r438 (31.3).
+Вывод: ROCmFP4 STRIX_LEAN проигрывает IQ3_XXS GGUF на 860M (в отличие от gfx1151, где 58.75).
+
+=== SUPER ROC f3e9ad9 gfx1152 (2026-12-06, bench -p 512 -n 128 -r 5) ===
+| Модель                    | Режим        | pp512        | tg128         |
+| Tiel ROCmFP4 STRIX_LEAN   | plain        | 380.23 ± 0.39| 30.82 ± 0.11  |
+| KAT-Coder MTPq8 STRIX     | plain        | 383.26 ± 0.07| 30.98 ± 0.12  |
+| KAT-Coder + MTP           | d=1          | —            | 25.98 ± 0.12  |
+| KAT-Coder + MTP           | d=2          | 382.49       | 34.82 ± 0.42  |
+| KAT-Coder + MTP           | d=3          | 383.14       | 35.70 ± 0.35  |
+| KAT-Coder + MTP           | d=4          | —            | 39.23 ± 0.04  | ← рекорд
+| KAT-Coder + MTP           | d=5          | —            | 27.29 ± 0.11  |
+| KAT-Coder + MTP           | d=4 6-exp    | —            | 26.10 ± 0.93  |
+| KAT-Coder + MTP           | d=2 6-exp    | —            | 32.92 ± 0.24  |
+embedded MTP: --mtp-model <тот же файл>; d=4 оптимум (核 Super Roc дешевле verify);
+Qwen4 IQ-кванты НЕ поддерживаются (storage type 17).
+
+=== VULKAN master 2ed8d0971 (RADV KRACKAN1), -p 512 -n 128 -r 3, qwen4exp -lzm on ===
+| Модель                    | pp512        | tg128        | r438 ROCm tg |
+| Qwen4 IQ1_S               | 299.69 ± 1.57| 30.34 ± 0.10 | 28.23 (+2.11)|
+| Qwen4 IQ2_XXS             | 295.48 ± 5.38| 28.17 ± 0.03 | 26.12 (+2.05)|
+| Qwen4 IQ2_XS              | 298.53 ± 2.98| 25.69 ± 0.03 | 24.92 (+0.77)|
+| Qwen4 IQ2_S               | 290.57 ± 1.70| 26.75 ± 0.02 | 26.36 (+0.39)|
+| Qwen4 IQ3_XXS             | 307.72 ± 2.61| 24.76 ± 0.06 | 24.81 lazy   |
+| Tiel IQ3_XXS              | 324.49 ± 1.80| 34.07 ± 0.16 | 31.87 (+2.20)|
+| Tiel MTP IQ3_XXS (plain*) | 314.67 ± 6.35| 33.73 ± 0.22 | 31.78 (+1.95)|
+| Inkling IQ2_XXS           | 153.63 ± 1.21| 21.25 ± 0.10 | FAILED       |
+| Inkling GSQ IQ3_S         | 160.51 ± 0.43| 21.38 ± 0.25 | 17.59 (+3.79)|
+| Qwen3.8 UD-IQ2_S          | 97.76 ± 0.62 | 8.34 ± 0.07  | 8.01         |
+| Qwen3.8 GSQ IQ2_S         | 95.39 ± 0.33 | 7.92 ± 0.01  | 7.61         |
+| Qwen3.8 GSQ IQ3_S         | 93.99 ± 0.55 | 7.05 ± 0.01  | 6.87         |
+| Bonsai Q2_0               | 93.69 ± 0.28 | 10.93 ± 0.01 | 9.97         |
+* llama-bench без spec-type. Vulkan обгоняет r438 ROCm на tg у всех MoE; проигрывает на pp512.
+
+=== 🏆 r438-форк + VULKAN (build-r438-vk), Tiel MTP IQ3_XXS, llama-cli n=256 temp0 seed42 ===
+| Режим              | Generation t/s |
+| plain              | 34.7           |
+| draft-mtp n=1      | 40.2  ← РЕКОРД |
+| draft-mtp n=2      | 40.0           |
+| draft-mtp n=3      | 34.1           |
+Qwen4 IQ2_XXS + head на Vulkan: КРАШ (GGML_ASSERT ops.cpp:12941, баг форка) — только ROCm.
+
+=== 128K-КОНТЕКСТ (заполненный, tg на полном контексте) ===
+| Модель                         | pp131072     | tg128 @128k | tg128 empty | Δ |
+| Tiel MTP IQ3_XXS (r438-Vk)     | 175.29 ± 0.00| 34.22 ± 0.00| 34.07       | ~0 (GDN гибрид) |
+| KAT-Coder MTPq8 (Super Roc d4) | (замер)      | 33.64 ± 0.00| 39.23       | −14% |
+| KAT-Coder MTPq8 (Super Roc)    | 208.38 ± 0.00| 33.64 ± 0.00| 39.23       | −14% |
+| Qwen4 IQ2_XXS (r438-Vk, lzm on)| 99.12 ± 0.00 | 20.33 ± 0.00| 28.17       | −28% (PLE lazy + attention) |
+Вывод 128k: Tiel не деградирует (GDN-гибрид), KAT −14%, Qwen4 −28% (PLE). Tiel@128k (34.22) — лучший tg на полном контексте.

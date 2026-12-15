@@ -1,0 +1,15 @@
+{
+ "tag": "spec3-e4",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.21456050872802734,
+ "tg": 38.684594156958,
+ "tokens": 256,
+ "wall": 6.8066346645355225,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

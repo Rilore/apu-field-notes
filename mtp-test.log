@@ -1,0 +1,16 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-0.05.938.967 E llama_model_load: error loading model: GTT expert store: this model cannot run with an unlocked store, and the store cannot be locked.
+  weights             27393,5 MiB
+  MemAvailable        27321,3 MiB  (90% of it is 24589,1 MiB: the ceiling the weights may occupy)
+  shortfall           2804,4 MiB  must live in the GTT store for this model to run at all
+  asked for           13952,5 MiB  (auto: 80% of MemAvailable -> a 21857,0 MiB cap (+ the 432,0 MiB MTP/nextn head, pinned outside it))
+  RLIMIT_MEMLOCK      8,0 MiB
+  could honour        8,0 MiB
+A registered-only GTT store is RECLAIMABLE under memory pressure -- the kernel swaps parts of it and the next GPU read stalls 12-37x while the driver faults them back (measured, wip/apu-expert-gtt/MEASUREMENTS.md §15) -- so it cannot be what makes this model fit.  Raise RLIMIT_MEMLOCK (`ulimit -l` shows it): `LimitMEMLOCK=infinity` in the systemd unit, `DefaultLimitMEMLOCK=infinity` in /etc/systemd/system.conf, `* - memlock unlimited` in /etc/security/limits.conf, or run with CAP_IPC_LOCK.  `-lme auto` sizes the GTT store to whatever the limit allows.
+0.05.938.989 E llama_model_load_from_file_impl: failed to load model
+0.05.939.010 E cmn  common_init_: failed to load model 'UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+0.05.939.030 E srv    load_model: failed to load model, 'UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf'
+0.05.940.195 E srv  server_run_i: exiting due to model loading error
+llama_server exited with code 1
+\ Error: the server exited before becoming ready

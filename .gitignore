@@ -1,0 +1,19 @@
+# Бинарные артефакты и крупные дампы — не для git
+rocm-nightly.tar.gz
+*.o
+*.a
+*.so
+__pycache__/
+*.pyc
+
+# Артефакты сборки Qt в архиве старых движков
+archive/**/*.qmake.stash
+archive/**/moc_predefs.h
+archive/**/sysinfo
+
+# Состояние редактора
+.obsidian/
+
+# Служебное
+*.tmp
+*.swp

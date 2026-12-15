@@ -1,0 +1,16 @@
+{
+ "tag": "v280-depth112k",
+ "mode": "depth",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 205.33647274971008,
+ "prompt_tokens": 111992,
+ "completion_tokens": 1,
+ "finish": "length",
+ "pp": 545.4072454848775,
+ "stats": {
+  "kv_tokens_used": 112648,
+  "kv_tokens_cached": 2048
+ },
+ "ssd_reads": 0
+}

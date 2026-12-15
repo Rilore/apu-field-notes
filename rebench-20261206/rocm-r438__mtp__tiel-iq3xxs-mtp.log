@@ -1,0 +1,30 @@
+1. Fetch (IF)
+2. Decode (ID)
+3. Execute (EX)
+4. Memory Access (MEM)
+5. Writeback (WB)
+
+Then hazards:
+- Structural hazards
+- Data hazards
+- Control hazards
+
+And their resolutions.
+
+Let me be thorough and accurate. I'll lead with the core concept then detail each stage, then hazards.
+
+Let me structure this well. This is a case where lists/headers earn their place because it's a detailed technical explanation with distinct components.
+[End thinking]
+
+## The Five-Stage Pipeline
+
+A pipeline breaks instruction execution into discrete stages so that multiple instructions are in flight simultaneously. While instruction A is doing memory access, instruction B can be decoding, and C can be fetching. This is **instruction-level parallelism** achieved through *pipelining*—not parallelism across cores, but overlapping the stages of one core.
+
+The classic RISC (MIPS/RISC-V-style) pipeline has five stages:
+
+### 1. Fetch (IF)
+
+[ Prompt: 245,6 t/s | Generation: 32,4 t/s ]
+
+
+Exiting...

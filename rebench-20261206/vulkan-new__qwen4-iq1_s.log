@@ -1,0 +1,8 @@
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon 860M Graphics (RADV KRACKAN1) (radv) | uma: 1 | rebar: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat_m1
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa | lazy_mode  |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | ---------- | --------------: | -------------------: |
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           pp512 |        299.69 ± 1.57 |
+| qwen4exp 35B.A3B IQ1_S - 1.5625 bpw |  19.80 GiB |    56.38 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | on         |           tg128 |         30.34 ± 0.10 |
+
+build: 2ed8d0971 (13024)

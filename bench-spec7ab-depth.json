@@ -1,0 +1,15 @@
+{
+ "tag": "spec7ab-depth",
+ "mode": "depth",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 212.06374216079712,
+ "tg": 32.74832391604419,
+ "tokens": 256,
+ "wall": 219.85664081573486,
+ "stats": {
+  "kv_tokens_used": 112244,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

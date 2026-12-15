@@ -1,0 +1,15 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1a4f6a7..a428bb6 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -65,8 +65,8 @@ set(SUPERROC_FFPROBE_EXECUTABLE "ffprobe" CACHE STRING
+ # CPU-only builds exist for host checks; production targets gfx1151 only.
+ option(ENGINE_ENABLE_HIP "Build the gfx1151 HIP backend" ON)
+ set(CMAKE_HIP_ARCHITECTURES gfx1151 CACHE STRING "HIP architecture")
+-if (ENGINE_ENABLE_HIP AND NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+-  message(FATAL_ERROR "SuperROC kernels require CMAKE_HIP_ARCHITECTURES=gfx1151")
++if (ENGINE_ENABLE_HIP AND NOT CMAKE_HIP_ARCHITECTURES MATCHES "^(gfx1151|gfx1152)$")
++  message(FATAL_ERROR "SuperROC kernels require CMAKE_HIP_ARCHITECTURES=gfx1151 (or gfx1152 patch)")
+ endif()
+ # Standard ROCm installations; custom prefixes use CMAKE_PREFIX_PATH.
+ if (EXISTS /opt/rocm)

@@ -1,0 +1,215 @@
+=================== Q4 / instr-follow ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+ftype      : IQ2_XXS - 2.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Reply with exactly one word, nothing else: say hello. Do not add any explanation.
+[Start thinking]
+The user wants exactly one word: "hello". Just reply "hello".
+[End thinking]
+hello
+[ Prompt: 58,0 t/s | Generation: 25,6 t/s ]
+Exiting...
+
+=================== TIEL / instr-follow ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/tiiel-iq3xxs/Tiel-Coder-35B-A3B-UD-IQ3_XXS.gguf
+ftype      : IQ3_XXS - 3.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Reply with exactly one word, nothing else: say hello. Do not add any explanation.
+[Start thinking]
+The user wants exactly one word. Say "Hello".
+[End thinking]
+Hello
+[ Prompt: 257,5 t/s | Generation: 31,2 t/s ]
+Exiting...
+
+=================== Q4 / code-fix ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+ftype      : IQ2_XXS - 2.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Fix this Python code and reply with only a python code block: def total(nums):
+    return nums[0]
+[Start thinking]
+The user wants me to fix the Python code. The function `total(nums)` returns only `nums[0]` — presumably it should return the sum of all numbers. Let me fix it to return the sum.
+I should reply with only a Python code block.
+Let me write a robust version:
+```python
+def total(nums):
+    """Return the sum of all numbers in nums."""
+    if not nums:
+        return 0
+    return sum(nums)
+```
+That's the fix. Reply with only a python code block.
+[End thinking]
+```python
+def total(nums):
+    """Return the sum of all numbers in nums."""
+    if not nums:
+        return 0
+    return sum(nums)
+```
+[ Prompt: 65,9 t/s | Generation: 25,7 t/s ]
+Exiting...
+
+=================== TIEL / code-fix ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/tiiel-iq3xxs/Tiel-Coder-35B-A3B-UD-IQ3_XXS.gguf
+ftype      : IQ3_XXS - 3.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Fix this Python code and reply with only a python code block: def total(nums):
+    return nums[0]
+[Start thinking]
+The user wants me to fix this Python code. The function is named `total` and takes `nums`, but it returns `nums[0]` which is just the first element. A "total" function should return the sum of all numbers.
+Let me fix it to return the sum.
+[End thinking]
+```python
+def total(nums):
+    return sum(nums)
+```
+[ Prompt: 260,0 t/s | Generation: 31,4 t/s ]
+Exiting...
+
+=================== Q4 / terminal ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+ftype      : IQ2_XXS - 2.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> In one sentence, explain what the command 'rsync -avh --progress src/ dst/' does.
+[Start thinking]
+The user wants a one-sentence explanation of `rsync -avh --progress src/ dst/`.
+Let me break down the flags:
+One sentence.
+[End thinking]
+`rsync -avh --progress src/ dst/` copies the contents of `src/` into `dst/` recursively while preserving file attributes like permissions, timestamps, ownership, and symlinks (`-a`), transferring only what has changed since the last sync, and reporting the work verbosely (`-v`) with human-readable
+[ Prompt: 86,3 t/s | Generation: 25,7 t/s ]
+Exiting...
+
+=================== TIEL / terminal ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/tiiel-iq3xxs/Tiel-Coder-35B-A3B-UD-IQ3_XXS.gguf
+ftype      : IQ3_XXS - 3.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> In one sentence, explain what the command 'rsync -avh --progress src/ dst/' does.
+[Start thinking]
+The user wants a one-sentence explanation of the rsync command. Let me explain what it does.
+rsync -avh --progress src/ dst/
+It synchronizes the contents of src/ into dst/, using archive mode with verbose, human-readable output and progress display.
+[End thinking]
+`rsync -avh --progress src/ dst/` synchronizes the contents of the `src/` directory into `dst/` in archive mode (recursive, preserving permissions, ownership, timestamps, and symlinks), printing a verbose, human-readable log of the transfer along with live progress bars.
+[ Prompt: 260,7 t/s | Generation: 31,3 t/s ]
+Exiting...
+
+=================== Q4 / web-search ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+ftype      : IQ2_XXS - 2.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Search the web for the current price of bitcoin and answer in two sentences.
+[Start thinking]
+The user is asking me to search the web for the current price of bitcoin. I don't have web search capability in this conversation — there are no tools available to me. I should be honest about that rather than fabricating a price.
+I should explain that I can't browse the web, and suggest where they can check. I should also note my knowledge cutoff and that any figure I'd give would be outdated.
+The user asked for two sentences. I should be brief but honest. Let me keep it short — maybe two sentences as requested, explaining I can't search and where to look.
+I shouldn't make up a price. That would be harmful — someone might trade on it.
+Let me write two sentences.
+[End thinking]
+I don't have web access in this conversation, so I can't look up a live price — and I'd rather not guess, since a made-up number could lead to a bad trade. For the current figure, check a live source like Coin
+[ Prompt: 80,4 t/s | Generation: 25,7 t/s ]
+Exiting...
+
+=================== TIEL / web-search ===================
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+model      : /home/user/Проекты/qwen4-models/tiiel-iq3xxs/Tiel-Coder-35B-A3B-UD-IQ3_XXS.gguf
+ftype      : IQ3_XXS - 3.0625 bpw
+modalities : text
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+> Search the web for the current price of bitcoin and answer in two sentences.
+[Start thinking]
+The user is asking me to search the web for the current price of bitcoin. However, I don't have the ability to search the web or access real-time information. I'm Tiel-Coder, a variant of Ornith-1.5-35B-A3B, and I don't have web browsing capabilities.
+I need to be honest about this limitation. I cannot search the web, so I cannot provide the current price of bitcoin. I should say so clearly rather than fabricate a number.
+[End thinking]
+I can't search the web or access real-time data, so I can't give you the current price of Bitcoin. For an accurate figure, check a live source like CoinMarketCap, Coinbase, or a search engine.
+[ Prompt: 257,9 t/s | Generation: 31,4 t/s ]
+Exiting...
+

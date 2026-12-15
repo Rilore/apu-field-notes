@@ -1,0 +1,2 @@
+| inkling2_loop ?B IQ2_XXS - 2.0625 bpw |   7.89 GiB |    26.07 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |        181.76 ± 2.68 |
+| inkling2_loop ?B IQ2_XXS - 2.0625 bpw |   7.89 GiB |    26.07 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |         16.95 ± 0.08 |

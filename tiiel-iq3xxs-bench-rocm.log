@@ -1,0 +1,8 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 24576 MiB):
+  Device 0: AMD Radeon 860M Graphics, gfx1152 (0x1152), VMM: yes, Wave Size: 32, VRAM: 24576 MiB
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           pp512 |         86.20 ± 0.00 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       |  99 |   q8_0 |   q8_0 |   1 |           tg128 |          6.56 ± 0.00 |
+
+build: 5cd9881e3 (12886)

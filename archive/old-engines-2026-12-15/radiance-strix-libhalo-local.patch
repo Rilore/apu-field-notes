@@ -1,0 +1,27 @@
+diff --git a/libhalo/CMakeLists.txt b/libhalo/CMakeLists.txt
+index e3c1917..4968c54 100644
+--- a/libhalo/CMakeLists.txt
++++ b/libhalo/CMakeLists.txt
+@@ -21,7 +21,7 @@ if(NOT COMMAND rad_add_plugin)
+   rad_plugin_defaults()
+ endif()
+ 
+-rad_plugin_gpu_targets(HALO_GPU_TARGETS "^gfx1151$")
++rad_plugin_gpu_targets(HALO_GPU_TARGETS "^gfx115[12]$")
+ if(NOT HALO_GPU_TARGETS)
+   message(STATUS
+     "libhalo: Strix Halo (gfx1151) only, and this build targets ${RAD_GPU_TARGETS} -- not built")
+diff --git a/libhalo/halo_rows.cpp b/libhalo/halo_rows.cpp
+index cbe23a0..dd2e6e7 100644
+--- a/libhalo/halo_rows.cpp
++++ b/libhalo/halo_rows.cpp
+@@ -10091,7 +10091,8 @@ extern "C" int rad_plugin_open(void) {
+         char key[64];
+         unsigned long long v = 0;
+         while (std::fscanf(f, "%63s %llu", key, &v) == 2)
+-            if (!std::strcmp(key, "gfx_target_version") && v == 110501ull) halo = true;
++            if (!std::strcmp(key, "gfx_target_version") &&
++                (v == 110501ull || v == 110502ull)) halo = true;
+         std::fclose(f);
+     }
+     closedir(d);

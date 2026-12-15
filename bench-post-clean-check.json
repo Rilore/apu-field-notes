@@ -1,0 +1,15 @@
+{
+ "tag": "post-clean-check",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.25498056411743164,
+ "tg": 38.041514234683554,
+ "tokens": 256,
+ "wall": 6.95837926864624,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

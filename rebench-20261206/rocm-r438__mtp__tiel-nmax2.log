@@ -1,0 +1,63 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b50-e091df00c
+model      : /home/user/Проекты/qwen4-models/tiel-mtp-iq3xxs/Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf
+ftype      : IQ3_XXS - 3.0625 bpw
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in detail how a CPU pipeline works: fetch, decode, execute, memory access, writeback. Include hazards and how they are resolved. Be thorough.
+
+[Start thinking]
+
+The user wants a detailed explanation of CPU pipeline stages and hazards. This is a technical computer architecture question. Let me provide a thorough, accurate explanation.
+
+Let me think about the five classic pipeline stages:
+1. Fetch (IF)
+2. Decode (ID)
+3. Execute (EX)
+4. Memory Access (MEM)
+5. Writeback (WB)
+
+Then hazards:
+- Structural hazards
+- Data hazards
+- Control hazards
+
+And their resolutions.
+
+Let me be thorough and accurate. I'll lead with the core concept then detail each stage, then hazards.
+
+Let me structure this well. This is a case where lists/headers earn their place because it's a detailed technical explanation with distinct components.
+[End thinking]
+
+## The Five-Stage Pipeline
+
+A pipeline breaks instruction execution into discrete stages so that multiple instructions are in flight simultaneously. While instruction A is doing memory access, instruction B can be decoding, and C can be fetching. This is **instruction-level parallelism** achieved through *pipelining*—not parallelism across cores, but overlapping the stages of one core.
+
+The classic RISC (MIPS/RISC-V-style) pipeline has five stages:
+
+### 1. Fetch (IF)
+
+[ Prompt: 243,6 t/s | Generation: 33,5 t/s ]
+
+
+Exiting...

@@ -1,0 +1,10 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 24576 MiB):
+  Device 0: AMD Radeon 860M Graphics, gfx1152 (0x1152), VMM: yes, Wave Size: 32, VRAM: 24576 MiB
+llama_model_load: error loading model: GTT expert store: this model's weights (24346.7 MiB) do not fit in RAM (26367.7 MiB available, 23730.9 MiB is the ceiling they may occupy), so the part that does not fit has to be streamed -- and streaming is not available here:
+  `-lme` was not given, and the GTT arena -- the tier that streams the part of the expert set that does not fit -- is opted in BY `-lme`
+  asked for           auto: 80% of MemAvailable -> a 21094.1 MiB cap
+Pass `-lme N` (N GiB of non-swappable expert memory) or `-lme auto` to opt into the GTT arena, which streams the remainder from the file-backed page cache; `-lme auto` sizes it to whatever RAM and RLIMIT_MEMLOCK allow.  Without a budget this load would place the unplaced experts as device allocations, over-commit, and swap.
+llama_model_load_from_file_impl: failed to load model
+llama_bench: error: failed to load model 'Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf'
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | --------------: | -------------------: |

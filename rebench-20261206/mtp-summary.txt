@@ -1,0 +1,6 @@
+=== MTP tiel-iq3xxs-plain : /home/user/Проекты/qwen4-models/tiel-mtp-iq3xxs/Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf --spec-type none ===
+=== MTP tiel-iq3xxs-mtp : /home/user/Проекты/qwen4-models/tiel-mtp-iq3xxs/Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf --spec-type draft-mtp ===
+=== MTP tiel-iq3xxs-adapt : /home/user/Проекты/qwen4-models/tiel-mtp-iq3xxs/Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf --spec-type draft-mtp-adaptive ===
+=== MTP qwen4-iq2xxs-plain : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --lazy-mode on --spec-type none ===
+=== MTP qwen4-iq2xxs-mtp : /home/user/Проекты/qwen4-models/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --lazy-mode on -md /home/user/Проекты/qwen4-models/qwen4-mtp-head/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp ===
+DONE mtp rocm-r438

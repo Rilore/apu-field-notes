@@ -1,0 +1,47 @@
+diff --git a/engine/src/kernels/cuda/rdna_gr.cu b/engine/src/kernels/cuda/rdna_gr.cu
+index 059bba0d3..e7c9be821 100644
+--- a/engine/src/kernels/cuda/rdna_gr.cu
++++ b/engine/src/kernels/cuda/rdna_gr.cu
+@@ -109,7 +109,19 @@ __device__ __forceinline__ int dot8i(uint2 w, uint2 a) {
+     return __builtin_amdgcn_sudot4(true, (int) w.y, true, (int) a.y,
+                                    __builtin_amdgcn_sudot4(true, (int) w.x, true, (int) a.x, 0, false), false);
+ #else
+-    return __builtin_amdgcn_sdot4((int) w.y, (int) a.y, __builtin_amdgcn_sdot4((int) w.x, (int) a.x, 0, false), false);
++    // Portable path: gfx1152 (and other unvalidated gfx11 parts) have no sudot4/sdot4.
++    uint32_t wa = w.x, ua = a.x, wb = w.y, ub = a.y;
++    uint32_t sum = 0;
++#pragma unroll
++    for (int lane = 0; lane < 4; ++lane) {
++        int va = (wa >> (lane * 8)) & 0xffu; if (va >= 0x80u) va -= 0x100;
++        int vb = (ua >> (lane * 8)) & 0xffu; if (vb >= 0x80u) vb -= 0x100;
++        sum += (uint32_t)(va * vb);
++        va = (wb >> (lane * 8)) & 0xffu; if (va >= 0x80u) va -= 0x100;
++        vb = (ub >> (lane * 8)) & 0xffu; if (vb >= 0x80u) vb -= 0x100;
++        sum += (uint32_t)(va * vb);
++    }
++    return (int)sum;
+ #endif
+ }
+ 
+diff --git a/engine/src/kernels/cuda/rdna_mmvq.cu b/engine/src/kernels/cuda/rdna_mmvq.cu
+index 28eac7a6c..f8d523a16 100644
+--- a/engine/src/kernels/cuda/rdna_mmvq.cu
++++ b/engine/src/kernels/cuda/rdna_mmvq.cu
+@@ -69,7 +69,16 @@ __device__ __forceinline__ int dot4_s8(int w, int a, int acc) {
+     defined(__gfx1150__) || defined(__gfx1151__) || defined(__gfx1200__) || defined(__gfx1201__)
+     return __builtin_amdgcn_sudot4(true, w, true, a, acc, false);
+ #else
+-    return __builtin_amdgcn_sdot4(w, a, acc, false);
++    // Portable path: gfx1152 (and other unvalidated gfx11 parts) have no sudot4/sdot4.
++    uint32_t ua = (uint32_t)w, ub = (uint32_t)a;
++    uint32_t sum = (uint32_t)acc;
++#pragma unroll
++    for (int lane = 0; lane < 4; ++lane) {
++        int va = (ua >> (lane * 8)) & 0xffu; if (va >= 0x80u) va -= 0x100;
++        int vb = (ub >> (lane * 8)) & 0xffu; if (vb >= 0x80u) vb -= 0x100;
++        sum += (uint32_t)(va * vb);
++    }
++    return (int)sum;
+ #endif
+ }
+ 

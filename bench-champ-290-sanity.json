@@ -1,0 +1,15 @@
+{
+ "tag": "champ-290-sanity",
+ "mode": "empty",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 0.24296021461486816,
+ "tg": 33.55466359297225,
+ "tokens": 256,
+ "wall": 7.842697381973267,
+ "stats": {
+  "kv_tokens_used": 300,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}

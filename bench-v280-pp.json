@@ -1,0 +1,16 @@
+{
+ "tag": "v280-pp",
+ "mode": "pp",
+ "model": "qwen4",
+ "port": "8081",
+ "ttft": 3.224942684173584,
+ "prompt_tokens": 2051,
+ "completion_tokens": 1,
+ "finish": "length",
+ "pp": 635.9802951119996,
+ "stats": {
+  "kv_tokens_used": 2056,
+  "kv_tokens_cached": 0
+ },
+ "ssd_reads": 0
+}
