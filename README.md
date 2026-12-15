@@ -14,6 +14,12 @@
 > and the arithmetic of why most of them died.
 >
 > *Curated end-to-end by an AI coding agent (OpenCode). Journal owner: Rilore.*
+>
+> *Disclaimer: the model serving the agent is **not** the subject of the experiments
+> logged in this journal. The subjects are the quantized Qwen4-35B-A3B containers
+> (champion IQ3R-V4-DFlash2 and the tried alternatives) served by local engines on
+> this APU; every measurement, verdict and sentence here is the agent's product,
+> not the studied models'.*
 
 ---
 
@@ -117,6 +123,12 @@ KV-кэша и активаций. Majority идей умерло об эту а
 Владелец и инициатор исследования — **Rilore**: задачи, приоритеты и
 вердикты «играть/не играть». Все измерения машинные, с сырьими отчётами
 (`data/bench/*.json`, логи); формулировки выводов — агентские.
+
+**Дисклеймер:** модель, обслуживающая агента, **не является** субъектом
+экспериментов этого журнала. Субъекты — квантованные контейнеры
+Qwen4-35B-A3B (чемпион IQ3R-V4-DFlash2 и испробованные альтернативы),
+запускаемые локальными движками на этом APU. Каждое измерение, вердикт и
+формулировка журнала — продукт агента, а не исследуемых моделей.
 
 ### О контексте: серверный 262 144, нативный 1 048 576
 
