@@ -1265,3 +1265,12 @@ llama.cpp×3, strata, superroc, ROCmFPX/FP4, rocm-nightly, rocwmma, strata-app, 
 Единственная неповторимая работа (3 локальных git-дифа + Qt-заготовки) →
 `qwen4-notes/archive/old-engines-2026-12-15/`. Диск: 166G used / 721G free (19%; итог дня 92%→19%).
 RUN §7e.
+
+**Реструктуризация репозитория (2026-12-15):** ~195 файлов в корне → тематические
+каталоги: `docs/` (wiki, FINAL-TABLE, SOTA, ACTION-NEEDED), `protocols/` (8 RUN-файлов),
+`scripts/serve/` (5 launch-скриптов), `scripts/tools/` (bench/инструментарий),
+`data/bench/` (30 JSON), `data/logs/` (70 логов), `data/rebench-20261206/`, `patches/`.
+README переписан как гайд: чтение-гайд, дерево, хронология эпох, таблица «старый путь →
+новый». Инструменты синхронизированы: rad-bench.py пишет в data/bench/, serve-скрипты
+зовут evict по новому пути. Верификация: bash -n / py_compile / evict-прогон / чемпион
+resident. Исторические документы (RUN/wiki) сохранены с оригинальными путями — маппинг в README.

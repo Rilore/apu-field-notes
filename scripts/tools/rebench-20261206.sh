@@ -3,7 +3,7 @@
 # Usage: rebench-20261206.sh <rocm|vulkan> [extra llama-bench args]
 set -u
 MD=$HOME/Проекты/qwen4-models
-OUT=$HOME/Проекты/qwen4-notes/rebench-20261206
+OUT=$HOME/Проекты/qwen4-notes/data/rebench-20261206
 mkdir -p "$OUT"
 
 case "${1:-rocm}" in

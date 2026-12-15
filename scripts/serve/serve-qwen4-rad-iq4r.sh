@@ -35,7 +35,7 @@ SPEC=${2:-7}
 CONT=${3:-$MD/davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4-DFlash2/qwen4-35b-a3b-iq4r-v4-df2.rad}
 POOL=${POOL:-12288}   # host-pool-mib; 16384 → OOM ledger'а (verdict ниже). Переопределяется env.
 [ -f "$CONT" ] || { echo "нет контейнера: $CONT"; exit 1; }
-python3 $HOME/Проекты/qwen4-notes/evict-model-cache.py
+python3 $HOME/Проекты/qwen4-notes/scripts/tools/evict-model-cache.py
 cat > /tmp/opencode/rad-qwen4-iq4r.yaml <<EOF
 server:
   host: 127.0.0.1

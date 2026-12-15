@@ -6,7 +6,7 @@ set -u
 BIN_DIR="${1:-$HOME/Проекты/rdna-build/build-r438/bin}"
 TAG="${2:-rocm-r438}"
 MD=$HOME/Проекты/qwen4-models
-OUT=$HOME/Проекты/qwen4-notes/rebench-20261206
+OUT=$HOME/Проекты/qwen4-notes/data/rebench-20261206
 mkdir -p "$OUT"
 PROMPT="Explain in detail how a CPU pipeline works: fetch, decode, execute, memory access, writeback. Include hazards and how they are resolved. Be thorough."
 

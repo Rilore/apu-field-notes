@@ -25,7 +25,7 @@ SPEC=${2:-2}   # MTP depth 2 (рекомендация автора; suffix-draf
 CONT=${3:-$MD/rkcth/Qwen4-35B-A3B-Radiance-IQ3R-v4/qwen4-35b-a3b-iq3r-v4.rad}
 POOL=${POOL:-12288}
 [ -f "$CONT" ] || { echo "нет контейнера: $CONT"; exit 1; }
-python3 $HOME/Проекты/qwen4-notes/evict-model-cache.py
+python3 $HOME/Проекты/qwen4-notes/scripts/tools/evict-model-cache.py
 cat > /tmp/opencode/rad-qwen4-rkcth.yaml <<EOF
 server:
   host: 127.0.0.1

@@ -3,7 +3,7 @@
 set -u
 BIN=$HOME/Проекты/rdna-build/build-r438/bin
 MD=$HOME/Проекты/qwen4-models
-OUT=$HOME/Проекты/qwen4-notes/rebench-20261206
+OUT=$HOME/Проекты/qwen4-notes/data/rebench-20261206
 SUM="$OUT/lazy-mtp-sweep-summary.txt"
 Q4=$MD/ud-iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
 HEAD=$MD/qwen4-mtp-head/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf

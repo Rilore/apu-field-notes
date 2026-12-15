@@ -36,7 +36,7 @@ SPEC=${2:-7}   # DFlash2: query-блок = spec+1 степень двойки; �
                # (docs' "num-speculative-tokens: 2" — для MTP-головы, не для DFlash2-контейнеров)
 CONT=${3:-$MD/davetha/Qwen4-35B-A3B-Radiance-IQ3R-V4-DFlash2/qwen4-35b-a3b-iq3r-v4-df2.rad}
 [ -f "$CONT" ] || { echo "нет контейнера: $CONT"; exit 1; }
-python3 $HOME/Проекты/qwen4-notes/evict-model-cache.py
+python3 $HOME/Проекты/qwen4-notes/scripts/tools/evict-model-cache.py
 cat > /tmp/opencode/rad-qwen4.yaml <<EOF
 server:
   host: 127.0.0.1

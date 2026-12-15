@@ -27,7 +27,7 @@ kill_port() {
 # guard: вытеснить page cache и проверить MemAvailable до старта (OOM 2026-12-06: KAT упал при 13.9 GB available)
 prep_mem() {
   local need_gb=$1
-  python3 $HOME/Проекты/qwen4-notes/evict-model-cache.py >/dev/null 2>&1
+  python3 $HOME/Проекты/qwen4-notes/scripts/tools/evict-model-cache.py >/dev/null 2>&1
   local avail_kb
   avail_kb=$(awk '/MemAvailable/ {print $2}' /proc/meminfo)
   if [ "$avail_kb" -lt $((need_gb * 1024 * 1024)) ]; then

@@ -20,7 +20,7 @@ PORT=${2:-8081}
 SPEC=${3:-auto}
 KERNELS=${4:-libhalo:libr3d:libavx:libref}
 [ -f "${PATHS[$M]}" ] || { echo "нет контейнера: ${PATHS[$M]}"; exit 1; }
-python3 $HOME/Проекты/qwen4-notes/evict-model-cache.py
+python3 $HOME/Проекты/qwen4-notes/scripts/tools/evict-model-cache.py
 cat > /tmp/opencode/rad-$M.yaml <<EOF
 server:
   host: 127.0.0.1

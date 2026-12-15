@@ -6,7 +6,7 @@
 set -u
 BIN=$HOME/Проекты/rdna-build/build-r438/bin
 MD=$HOME/Проекты/qwen4-models
-OUT=$HOME/Проекты/qwen4-notes/rebench-20261206
+OUT=$HOME/Проекты/qwen4-notes/data/rebench-20261206
 SUM="$OUT/lazy-mtp-sweep-summary.txt"
 : > "$SUM"
 PROMPT="Explain in detail how a CPU pipeline works: fetch, decode, execute, memory access, writeback. Include hazards and how they are resolved. Be thorough."

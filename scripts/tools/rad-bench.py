@@ -7,7 +7,7 @@ empty : короткий промпт, max_tokens=256, stream → tg = (n-1)/(t_
 depth : длинный промпт (~depth_tokens), max_tokens=1 → pp = prompt_tokens/ttft
 pp    : то же, что depth, но промпт фиксированный 741 токен (сверка с RUN §5b)
 
-Метрики печатаются одной строкой + сохраняется JSON в qwen4-notes/bench-<tag>.json
+Метрики печатаются одной строкой + сохраняется JSON в data/bench/bench-<tag>.json
 """
 import json, os, sys, time, urllib.request
 
@@ -116,7 +116,8 @@ link = st.get("link") or {}
 out["ssd_reads"] = link.get("ssd_reads")
 print("stats:", json.dumps(out["stats"]), "ssd_reads:", out["ssd_reads"])
 
-path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"bench-{tag}.json")
+repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+path = os.path.join(repo_root, "data", "bench", f"bench-{tag}.json")
 with open(path, "w") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
 print("saved:", path)
